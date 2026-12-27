@@ -298,7 +298,7 @@
     /* Center: Live Order Book */
     .book-columns {
       display: grid;
-      grid-template-columns: 90px 70px 1fr;
+      grid-template-columns: 95px 65px 1fr;
       align-items: center;
       gap: 12px;
       padding: 0 8px 8px;
@@ -329,7 +329,7 @@
     .book-row {
       position: relative;
       display: grid;
-      grid-template-columns: 90px 70px 1fr;
+      grid-template-columns: 95px 65px 1fr;
       align-items: center;
       gap: 12px;
       padding: 6px 8px;
@@ -339,11 +339,9 @@
 
     .depth-bar {
       position: absolute;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      z-index: 0;
+      inset: 0 0 0 auto;
       pointer-events: none;
+      z-index: 0;
       transition: width 0.18s ease;
     }
 
@@ -355,12 +353,9 @@
       background: var(--bid-fill);
     }
 
-    .book-row > :not(.depth-bar) {
+    .price-cell {
       position: relative;
       z-index: 1;
-    }
-
-    .price-cell {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 13px;
@@ -378,6 +373,8 @@
     }
 
     .qty-cell {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 13px;
@@ -386,10 +383,12 @@
     }
 
     .orders-cell {
+      position: relative;
+      z-index: 1;
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
       justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .order-chip {
