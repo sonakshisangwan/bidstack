@@ -298,8 +298,9 @@
     /* Center: Live Order Book */
     .book-columns {
       display: grid;
-      grid-template-columns: 96px 84px 1fr;
-      gap: 10px;
+      grid-template-columns: 90px 70px 1fr;
+      align-items: center;
+      gap: 12px;
       padding: 0 8px 8px;
       font-size: 11px;
       font-weight: 600;
@@ -309,7 +310,12 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .book-columns span:nth-child(2) {
+    .book-columns span:nth-child(1) {
+      text-align: left;
+    }
+
+    .book-columns span:nth-child(2),
+    .book-columns span:nth-child(3) {
       text-align: right;
     }
 
@@ -323,9 +329,9 @@
     .book-row {
       position: relative;
       display: grid;
-      grid-template-columns: 96px 84px 1fr;
-      gap: 10px;
+      grid-template-columns: 90px 70px 1fr;
       align-items: center;
+      gap: 12px;
       padding: 6px 8px;
       border-radius: 7px;
       overflow: hidden;
@@ -333,9 +339,10 @@
 
     .depth-bar {
       position: absolute;
-      top: 0;
       right: 0;
+      top: 0;
       bottom: 0;
+      z-index: 0;
       pointer-events: none;
       transition: width 0.18s ease;
     }
@@ -348,7 +355,7 @@
       background: var(--bid-fill);
     }
 
-    .book-row > * {
+    .book-row > :not(.depth-bar) {
       position: relative;
       z-index: 1;
     }
@@ -358,6 +365,7 @@
       font-variant-numeric: tabular-nums;
       font-size: 13px;
       font-weight: 600;
+      text-align: left;
       cursor: pointer;
     }
 
@@ -602,7 +610,7 @@
         <div class="book-columns">
           <span>Price ($)</span>
           <span>Size</span>
-          <span style="text-align: right;">Resting Orders</span>
+          <span>Resting Orders</span>
         </div>
 
         <div class="book-side" id="asks-container"></div>
