@@ -68,6 +68,8 @@ python visualizer/plot_market.py
 
 ## Interactive Web UI
 
+![Interactive Web UI](assets/web_ui.png)
+
 Launch the pastel minimalist trading terminal backed directly by the compiled C++17 `OrderBook` engine (`bidstack_cli.exe`):
 
 ```powershell
