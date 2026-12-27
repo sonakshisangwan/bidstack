@@ -23,6 +23,8 @@ public:
 
     std::size_t getOrderCount() const { return orderLookup_.size(); }
     const std::vector<Trade>& getTrades() const { return trades_; }
+    const std::map<Price, std::list<Order>, std::greater<Price>>& getBids() const { return bids_; }
+    const std::map<Price, std::list<Order>>& getAsks() const { return asks_; }
 
     void exportTradesToCSV(const std::string& filename) const;
     void exportBookSnapshotToCSV(const std::string& filename) const;
