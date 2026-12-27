@@ -65,3 +65,18 @@ Requires Python 3 with `numpy` and `matplotlib` (`pip install numpy matplotlib` 
 ```powershell
 python visualizer/plot_market.py
 ```
+
+## Interactive Web UI
+
+Launch the pastel minimalist trading terminal backed directly by the compiled C++17 `OrderBook` engine (`bidstack_cli.exe`):
+
+```powershell
+# 1. Build the C++ JSON-lines bridge
+g++ -O3 -std=c++17 -Wall -Wextra -Iinclude src/OrderBook.cpp src/server_cli.cpp -o bidstack_cli.exe
+
+# 2. Start the Flask web server (install Flask first if needed: pip install flask)
+python web/app.py
+```
+
+Then open `http://127.0.0.1:5000` in your browser to submit Limit/Market orders, cancel resting orders in $O(1)$, and watch live executions.
+
